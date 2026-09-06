@@ -13,10 +13,10 @@ RSpec.describe 'Valuation history' do
     %w[income-statement balance-sheet-statement cash-flow-statement].each do |endpoint|
       stub_json("#{base}#{endpoint}", "fmp_#{endpoint.tr('-', '_')}_aapl", query: key.merge(period: 'annual', limit: 5))
     end
-    stub_request(:get, "#{base}historical-price-eod/light").with(query: hash_including(symbol: 'AAPL'))
-                                                           .to_return(status: 200, body: recorded('fmp_prices_light_aapl'), headers: { 'Content-Type' => 'application/json' })
-    stub_request(:get, "#{base}historical-price-eod/dividend-adjusted").with(query: hash_including(symbol: 'AAPL'))
-                                                                       .to_return(status: 200, body: recorded('fmp_prices_adjusted_aapl'), headers: { 'Content-Type' => 'application/json' })
+    { 'light' => 'fmp_prices_light_aapl', 'dividend-adjusted' => 'fmp_prices_adjusted_aapl' }.each do |kind, name|
+      stub_request(:get, "#{base}historical-price-eod/#{kind}").with(query: hash_including(symbol: 'AAPL'))
+        .to_return(status: 200, body: recorded(name), headers: { 'Content-Type' => 'application/json' })
+    end
   end
 
   after { Fundamentalista.config.default_provider = :edgar }
