@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Valuation history on the company page when the provider serves prices, one row per fiscal year at its closing price.
+- A snapshot history page per holding.
+- WACC and the intrinsic value at it on the valuation, when the provider reports a beta; `FundamentalistaRails.risk_free_rate` and `equity_premium` set the inputs.
+
 ## 0.1.0
 
 - Mountable engine with company pages, peer comparison with the magic formula, and watchlists.

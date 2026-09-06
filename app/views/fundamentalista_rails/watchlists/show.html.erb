@@ -14,7 +14,7 @@
         <tr>
           <td><%= link_to holding.ticker, company_path(holding.ticker, price: holding.price) %></td>
           <td><%= number(holding.price) %></td>
-          <td><%= holding.snapshots.size %><% if latest %> <span class="muted">last <%= latest.taken_on %></span><% end %></td>
+          <td><%= link_to holding.snapshots.size, watchlist_holding_path(@watchlist, holding) %><% if latest %> <span class="muted">last <%= latest.taken_on %></span><% end %></td>
           <td><%= multiple(latest&.dig(:valuation, :pe)) %></td>
           <td><%= percent(latest&.dig(:valuation, :fcf_yield)) %></td>
           <td><%= latest&.dig(:scores, :piotroski) || "–" %></td>

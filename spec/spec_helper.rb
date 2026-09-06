@@ -22,8 +22,12 @@ RSpec.configure do |config|
     stub_json('https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json', 'edgar_companyfacts_aapl')
   end
 
-  def stub_json(url, name)
-    body = File.read(File.join(__dir__, 'fixtures', "#{name}.json"))
-    stub_request(:get, url).to_return(status: 200, body: body, headers: { 'Content-Type' => 'application/json' })
+  def recorded(name)
+    File.read(File.join(__dir__, 'fixtures', "#{name}.json"))
+  end
+
+  def stub_json(url, name, query: nil)
+    stub_request(:get, url).with(query: query || {})
+                           .to_return(status: 200, body: recorded(name), headers: { 'Content-Type' => 'application/json' })
   end
 end

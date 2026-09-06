@@ -12,5 +12,10 @@
     <tr><td>Graham number</td><td><%= number(valuation.graham_number) %></td></tr>
     <tr><td>Intrinsic value (6% growth, 9% discount)</td><td><%= number(valuation.intrinsic_value(growth: 0.06, discount_rate: 0.09)) %></td></tr>
     <tr><td>Implied growth at 9% discount</td><td><%= percent(valuation.implied_growth(discount_rate: 0.09)) %></td></tr>
+    <% if local_assigns[:beta] %>
+      <% rate = valuation.wacc(beta: beta, risk_free: FundamentalistaRails.risk_free_rate, equity_premium: FundamentalistaRails.equity_premium) %>
+      <tr><td>WACC (beta <%= number(beta) %>)</td><td><%= percent(rate) %></td></tr>
+      <tr><td>Intrinsic value at WACC, 6% growth</td><td><%= number(rate && valuation.intrinsic_value(growth: 0.06, discount_rate: rate)) %></td></tr>
+    <% end %>
   </tbody>
 </table>

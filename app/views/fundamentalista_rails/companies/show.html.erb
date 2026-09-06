@@ -30,7 +30,25 @@
   <% if @valuation %>
     <section>
       <h2>Valuation at <%= number(@price) %></h2>
-      <%= render "fundamentalista_rails/shared/valuation", valuation: @valuation %>
+      <%= render "fundamentalista_rails/shared/valuation", valuation: @valuation, beta: @company.beta %>
+    </section>
+  <% end %>
+
+  <% if @history.present? %>
+    <section>
+      <h2>Valuation history</h2>
+      <p class="muted">Each fiscal year at the close of its last day.</p>
+      <table>
+        <thead><tr><th>Year</th><th>Price</th><th>P/E</th><th>P/B</th><th>FCF yield</th><th>EV/EBITDA</th></tr></thead>
+        <tbody>
+          <% @history.each do |year, row| %>
+            <tr>
+              <td><%= year %></td><td><%= number(row[:price]) %></td><td><%= multiple(row[:pe]) %></td>
+              <td><%= multiple(row[:pb]) %></td><td><%= percent(row[:fcf_yield]) %></td><td><%= multiple(row[:ev_to_ebitda]) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
     </section>
   <% end %>
 </div>

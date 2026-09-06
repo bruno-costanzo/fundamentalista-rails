@@ -1,0 +1,25 @@
+<% content_for :title, "#{@holding.ticker} snapshots" %>
+<h1><%= link_to @holding.ticker, company_path(@holding.ticker, price: @holding.price) %> <span class="muted">in <%= link_to @holding.watchlist.name, @holding.watchlist %></span></h1>
+<%= button_to "Take a snapshot", watchlist_holding_snapshots_path(@holding.watchlist, @holding) %>
+<% if @snapshots.any? %>
+  <table>
+    <thead><tr><th>Date</th><th>Price</th><th>P/E</th><th>P/B</th><th>FCF yield</th><th>EV/EBITDA</th><th>ROE</th><th>Piotroski</th><th>Altman</th></tr></thead>
+    <tbody>
+      <% @snapshots.each do |snapshot| %>
+        <tr>
+          <td><%= snapshot.taken_on %></td>
+          <td><%= number(snapshot.price) %></td>
+          <td><%= multiple(snapshot.dig(:valuation, :pe)) %></td>
+          <td><%= multiple(snapshot.dig(:valuation, :pb)) %></td>
+          <td><%= percent(snapshot.dig(:valuation, :fcf_yield)) %></td>
+          <td><%= multiple(snapshot.dig(:valuation, :ev_to_ebitda)) %></td>
+          <td><%= percent(snapshot.dig(:ratios, :roe)) %></td>
+          <td><%= snapshot.dig(:scores, :piotroski) || "–" %></td>
+          <td><%= number(snapshot.dig(:scores, :altman_z, :score)) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="muted">No snapshots yet.</p>
+<% end %>

@@ -19,6 +19,9 @@ RSpec.describe 'Watchlists' do
     get "/fundamentals/watchlists/#{watchlist.id}"
     expect(response.body).to include('AAPL', '42.9x', 'Snapshot')
 
+    get "/fundamentals/watchlists/#{watchlist.id}/holdings/#{holding.id}"
+    expect(response.body).to include('AAPL snapshots', Date.current.to_s, '42.9x', 'Take a snapshot')
+
     delete "/fundamentals/watchlists/#{watchlist.id}/holdings/#{holding.id}"
     expect(watchlist.holdings.count).to eq(0)
   end
