@@ -1,0 +1,17 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Serves the dummy application against live EDGAR data, to see the engine in a browser.
+#
+#   EDGAR_USER_AGENT="Acme research@acme.com" script/demo 3200
+
+ENV['RAILS_ENV'] = 'development'
+ENV['DUMMY_DATABASE'] = File.expand_path('../tmp/demo.sqlite3', __dir__)
+require 'fileutils'
+FileUtils.mkdir_p(File.dirname(ENV.fetch('DUMMY_DATABASE')))
+require_relative '../spec/dummy/config/environment'
+ActiveRecord::Migration.verbose = false
+ActiveRecord::MigrationContext.new(File.expand_path('../db/migrate', __dir__)).migrate
+Fundamentalista.config.edgar_user_agent = ENV.fetch('EDGAR_USER_AGENT')
+require 'rackup'
+Rackup::Server.start(app: Rails.application, Port: (ARGV[0] || 3200).to_i, Host: '127.0.0.1')

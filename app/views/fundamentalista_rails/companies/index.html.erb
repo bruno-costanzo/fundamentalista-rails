@@ -1,0 +1,7 @@
+<% content_for :title, "Look up a company" %>
+<h1>Look up a company</h1>
+<p class="muted">Financial statements, ratios, scores and valuation from the SEC's EDGAR or Financial Modeling Prep.</p>
+<%= form_with url: root_path, method: :get, class: "inline" do |form| %>
+  <%= form.text_field :ticker, placeholder: "AAPL", "aria-label": "Ticker", autofocus: true %>
+  <%= form.button "Look up" %>
+<% end %>

@@ -1,0 +1,29 @@
+<% content_for :title, @watchlist.name %>
+<h1><%= @watchlist.name %></h1>
+<%= form_with model: [@watchlist, @holding], class: "inline" do |form| %>
+  <%= form.text_field :ticker, placeholder: "Ticker", "aria-label": "Ticker", size: 8 %>
+  <%= form.number_field :price, placeholder: "Price", "aria-label": "Price", step: "any", size: 8 %>
+  <%= form.button "Add" %>
+<% end %>
+<% if @holdings.any? %>
+  <table>
+    <thead><tr><th>Company</th><th>Price</th><th>Snapshots</th><th>Latest P/E</th><th>Latest FCF yield</th><th>Piotroski</th><th></th></tr></thead>
+    <tbody>
+      <% @holdings.each do |holding| %>
+        <% latest = holding.snapshots.first %>
+        <tr>
+          <td><%= link_to holding.ticker, company_path(holding.ticker, price: holding.price) %></td>
+          <td><%= number(holding.price) %></td>
+          <td><%= holding.snapshots.size %><% if latest %> <span class="muted">last <%= latest.taken_on %></span><% end %></td>
+          <td><%= multiple(latest&.dig(:valuation, :pe)) %></td>
+          <td><%= percent(latest&.dig(:valuation, :fcf_yield)) %></td>
+          <td><%= latest&.dig(:scores, :piotroski) || "–" %></td>
+          <td>
+            <%= button_to "Snapshot", watchlist_holding_snapshots_path(@watchlist, holding), class: "quiet" %>
+            <%= button_to "Remove", watchlist_holding_path(@watchlist, holding), method: :delete, class: "quiet" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

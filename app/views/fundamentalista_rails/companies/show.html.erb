@@ -1,0 +1,36 @@
+<% content_for :title, @company.ticker %>
+<h1><%= @company.name %> <span class="muted"><%= @company.ticker %></span></h1>
+<p class="muted">
+  Fiscal <%= @year.fiscal_year %>, ended <%= @year.ended_on %>, in <%= @year.currency %>.
+  <% if @company.cik %>CIK <%= @company.cik %>.<% end %>
+  <% if @year.bank? %>Bank.<% end %>
+</p>
+
+<%= form_with url: company_path(@company.ticker), method: :get, class: "inline" do |form| %>
+  <%= form.number_field :price, value: @price, step: "any", placeholder: "Price", "aria-label": "Price" %>
+  <%= form.button "Value at this price" %>
+<% end %>
+
+<div class="grid">
+  <section>
+    <h2>Statements</h2>
+    <%= render "fundamentalista_rails/shared/series", financials: @financials, currency: @year.currency %>
+  </section>
+
+  <section>
+    <h2>Ratios</h2>
+    <%= render "fundamentalista_rails/shared/ratios", ratios: @year.ratios, bank: @year.bank? %>
+  </section>
+
+  <section>
+    <h2>Scores</h2>
+    <%= render "fundamentalista_rails/shared/scores", period: @year, valuation: @valuation %>
+  </section>
+
+  <% if @valuation %>
+    <section>
+      <h2>Valuation at <%= number(@price) %></h2>
+      <%= render "fundamentalista_rails/shared/valuation", valuation: @valuation %>
+    </section>
+  <% end %>
+</div>

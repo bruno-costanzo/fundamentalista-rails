@@ -1,0 +1,41 @@
+<% content_for :title, "Compare" %>
+<h1>Compare companies</h1>
+<%= form_with url: comparison_path, method: :get, class: "inline" do |form| %>
+  <%= form.text_field :tickers, value: @tickers&.join(" "), placeholder: "AAPL MSFT KO", "aria-label": "Tickers", size: 30 %>
+  <%= form.button "Compare" %>
+<% end %>
+<% if @tickers.present? %>
+  <p class="muted">Prices, for the valuation multiples:</p>
+  <%= form_with url: comparison_path, method: :get, class: "inline" do |form| %>
+    <%= form.hidden_field :tickers, value: @tickers.join(" ") %>
+    <% @tickers.each do |ticker| %>
+      <label><%= ticker %> <%= form.number_field "prices[#{ticker}]", value: @prices[ticker], step: "any", size: 8 %></label>
+    <% end %>
+    <%= form.button "Value" %>
+  <% end %>
+<% end %>
+<% if @table %>
+  <h2>Side by side</h2>
+  <table>
+    <thead><tr><th></th><% @table.each_key do |ticker| %><th><%= link_to ticker, company_path(ticker, price: @prices[ticker]) %></th><% end %></tr></thead>
+    <tbody>
+      <% FundamentalistaRails::ComparisonsController::METRICS.each do |metric| %>
+        <tr>
+          <td><%= label(metric) %></td>
+          <% @table.each_value do |row| %>
+            <% value = row[metric] %>
+            <td>
+              <% case metric
+                 when :pe, :debt_to_equity then %><%= multiple(value) %><%
+                 when :piotroski then %><%= value || "–" %><%
+                 when :altman_z, :beneish then %><%= number(value) %><%
+                 else %><%= percent(value) %><% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <h2>Magic formula</h2>
+  <p>Greenblatt's rank, best first: <strong><%= @magic_formula.join(" › ") %></strong></p>
+<% end %>

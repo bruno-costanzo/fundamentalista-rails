@@ -1,0 +1,19 @@
+<% content_for :title, "Watchlists" %>
+<h1>Watchlists</h1>
+<%= form_with model: @watchlist, url: watchlists_path, class: "inline" do |form| %>
+  <%= form.text_field :name, placeholder: "Quality compounders", "aria-label": "Name" %>
+  <%= form.button "Create" %>
+<% end %>
+<% if @watchlists.any? %>
+  <table>
+    <tbody>
+      <% @watchlists.each do |watchlist| %>
+        <tr>
+          <td><%= link_to watchlist.name, watchlist %></td>
+          <td><%= pluralize(watchlist.holdings.size, "company") %></td>
+          <td><%= button_to "Remove", watchlist, method: :delete, class: "quiet" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

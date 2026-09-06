@@ -1,0 +1,23 @@
+<% groups = { "Profitability" => Fundamentalista::Ratios::PROFITABILITY, "Liquidity" => Fundamentalista::Ratios::LIQUIDITY,
+              "Leverage" => Fundamentalista::Ratios::LEVERAGE, "Efficiency" => Fundamentalista::Ratios::EFFICIENCY,
+              "Working capital" => Fundamentalista::Ratios::WORKING_CAPITAL, "Cash" => Fundamentalista::Ratios::CASH } %>
+<% groups["Banking"] = Fundamentalista::Ratios::BANKING if bank %>
+<% rates = Fundamentalista::Ratios::PROFITABILITY + %i[debt_to_assets fcf_margin capex_to_revenue accrual_ratio net_interest_margin efficiency_ratio cost_of_risk allowance_to_loans loan_to_deposit] %>
+<table>
+  <tbody>
+    <% groups.each do |group, names| %>
+      <tr><th colspan="2" style="text-align:left"><%= group %></th></tr>
+      <% names.each do |name| %>
+        <% value = ratios.public_send(name) %>
+        <tr>
+          <td><%= label(name) %></td>
+          <td>
+            <% if Fundamentalista::Ratios::WORKING_CAPITAL.include?(name) %><%= days(value) %>
+            <% elsif rates.include?(name) %><%= percent(value) %>
+            <% else %><%= multiple(value) %><% end %>
+          </td>
+        </tr>
+      <% end %>
+    <% end %>
+  </tbody>
+</table>

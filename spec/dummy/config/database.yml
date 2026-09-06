@@ -1,0 +1,7 @@
+test:
+  adapter: sqlite3
+  database: ":memory:"
+
+development:
+  adapter: sqlite3
+  database: <%= ENV.fetch("DUMMY_DATABASE", "tmp/demo.sqlite3") %>

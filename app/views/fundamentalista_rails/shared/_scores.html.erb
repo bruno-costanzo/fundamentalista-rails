@@ -1,0 +1,16 @@
+<% piotroski = period.piotroski %>
+<% beneish = period.beneish %>
+<table>
+  <tbody>
+    <tr><td>Piotroski F-score</td><td><strong><%= piotroski.score %></strong> / 9</td></tr>
+    <% piotroski.signals.each do |name, value| %>
+      <tr><td class="muted">&nbsp;&nbsp;<%= label(name) %></td><td><%= signal(value) %></td></tr>
+    <% end %>
+    <tr><td>Beneish M-score</td><td><%= number(beneish.score) %> <span class="muted"><%= beneish.likely_manipulator? ? "flagged" : (beneish.score ? "clear" : "") %></span></td></tr>
+    <% if valuation %>
+      <% z = valuation.altman_z %>
+      <tr><td>Altman Z-score</td><td><%= number(z.score) %> <span class="zone-<%= z.zone %>"><%= z.zone %></span></td></tr>
+    <% end %>
+    <tr><td>Owner earnings</td><td><%= amount(period.owner_earnings, period.currency) %></td></tr>
+  </tbody>
+</table>

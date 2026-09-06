@@ -1,0 +1,17 @@
+<% metrics = { revenue: "Revenue", operating_income: "Operating income", net_income: "Net income", free_cash_flow: "Free cash flow", equity: "Equity", total_debt: "Total debt", eps_diluted: "Diluted EPS" } %>
+<table>
+  <thead>
+    <tr><th></th><% financials.each do |period| %><th><%= period.fiscal_year %></th><% end %><th>CAGR</th></tr>
+  </thead>
+  <tbody>
+    <% metrics.each do |metric, label| %>
+      <tr>
+        <td><%= label %></td>
+        <% financials.each do |period| %>
+          <td><%= metric == :eps_diluted ? number(period.metric(metric)) : amount(period.metric(metric), currency) %></td>
+        <% end %>
+        <td><%= percent(financials.growth(metric)) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

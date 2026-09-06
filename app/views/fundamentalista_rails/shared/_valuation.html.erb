@@ -1,0 +1,16 @@
+<table>
+  <tbody>
+    <tr><td>Market cap</td><td><%= amount(valuation.market_cap, valuation.period.currency) %></td></tr>
+    <tr><td>Enterprise value</td><td><%= amount(valuation.enterprise_value, valuation.period.currency) %></td></tr>
+    <% Fundamentalista::Valuation::MULTIPLES.each do |name| %>
+      <tr><td><%= label(name) %></td><td><%= multiple(valuation.public_send(name)) %></td></tr>
+    <% end %>
+    <% Fundamentalista::Valuation::YIELDS.each do |name| %>
+      <tr><td><%= label(name) %></td><td><%= percent(valuation.public_send(name)) %></td></tr>
+    <% end %>
+    <tr><td>Book value per share</td><td><%= number(valuation.book_value_per_share) %></td></tr>
+    <tr><td>Graham number</td><td><%= number(valuation.graham_number) %></td></tr>
+    <tr><td>Intrinsic value (6% growth, 9% discount)</td><td><%= number(valuation.intrinsic_value(growth: 0.06, discount_rate: 0.09)) %></td></tr>
+    <tr><td>Implied growth at 9% discount</td><td><%= percent(valuation.implied_growth(discount_rate: 0.09)) %></td></tr>
+  </tbody>
+</table>
