@@ -14,8 +14,8 @@ RSpec.describe 'Valuation history' do
       stub_json("#{base}#{endpoint}", "fmp_#{endpoint.tr('-', '_')}_aapl", query: key.merge(period: 'annual', limit: 5))
     end
     { 'light' => 'fmp_prices_light_aapl', 'dividend-adjusted' => 'fmp_prices_adjusted_aapl' }.each do |kind, name|
-      stub_request(:get, "#{base}historical-price-eod/#{kind}").with(query: hash_including(symbol: 'AAPL'))
-        .to_return(status: 200, body: recorded(name), headers: { 'Content-Type' => 'application/json' })
+      stub = stub_request(:get, "#{base}historical-price-eod/#{kind}").with(query: hash_including(symbol: 'AAPL'))
+      stub.to_return(status: 200, body: recorded(name), headers: { 'Content-Type' => 'application/json' })
     end
   end
 
