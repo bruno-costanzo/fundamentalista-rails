@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- `FundamentalistaRails.parent_controller` names the controller the engine's controllers inherit from, so the host's authentication guards the pages.
+
 ## 0.2.0
 
 - Valuation history on the company page when the provider serves prices, one row per fiscal year at its closing price.

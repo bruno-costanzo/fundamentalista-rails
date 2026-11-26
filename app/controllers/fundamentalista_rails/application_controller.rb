@@ -2,9 +2,11 @@
 
 module FundamentalistaRails
   # Base controller of the engine: turns the gem's errors into flash
-  # messages and reads prices from parameters.
-  class ApplicationController < ActionController::Base
+  # messages and reads prices from parameters. It inherits from
+  # FundamentalistaRails.parent_controller.
+  class ApplicationController < FundamentalistaRails.parent_controller.constantize
     protect_from_forgery with: :exception
+    helper FiguresHelper
 
     rescue_from Fundamentalista::CompanyNotFoundError, Fundamentalista::NoFinancialsError,
                 Fundamentalista::UnsupportedPeriodError do |error|

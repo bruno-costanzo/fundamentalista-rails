@@ -17,5 +17,7 @@ module Dummy
     config.active_record.dump_schema_after_migration = false
     config.hosts.clear
     config.action_controller.allow_forgery_protection = false
+
+    FundamentalistaRails.parent_controller = 'GatedController'
   end
 end

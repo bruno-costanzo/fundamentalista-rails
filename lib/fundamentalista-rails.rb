@@ -19,4 +19,9 @@ module FundamentalistaRails
   # as decimals. Set them in an initializer.
   mattr_accessor :risk_free_rate, default: BigDecimal('0.04')
   mattr_accessor :equity_premium, default: BigDecimal('0.05')
+
+  # The controller the engine's controllers inherit from, as a name, so the
+  # host's own authentication and callbacks guard the pages. Set it in an
+  # initializer; the engine ships no authentication of its own.
+  mattr_accessor :parent_controller, default: 'ActionController::Base'
 end

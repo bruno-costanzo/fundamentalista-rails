@@ -28,7 +28,14 @@ Fundamentalista.configure do |config|
 end
 ```
 
-The engine points the gem at `Rails.cache` with a one day expiry unless you set `config.cache` yourself, so a company page costs one download and a watchlist does not hammer the SEC. Put the engine behind whatever authentication your application uses; it ships none.
+The engine points the gem at `Rails.cache` with a one day expiry unless you set `config.cache` yourself, so a company page costs one download and a watchlist does not hammer the SEC. The engine ships no authentication. Name the controller its controllers inherit from, and your own `before_action` callbacks guard the pages:
+
+```ruby
+# config/initializers/fundamentalista.rb
+FundamentalistaRails.parent_controller = "FundamentalsController"
+```
+
+The default is `ActionController::Base`. Inside the engine, route helpers resolve against the engine's routes, so a callback in that controller that redirects to one of your pages uses `main_app.new_session_path`, not `new_session_path`.
 
 ## Pages
 
